@@ -1,0 +1,19 @@
+[project]
+name = "delivery-ndr-rescue"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+# Dependencies are installed from the root-level requirements.txt (a mirror of
+# backend/requirements.txt), not listed here.
+
+[tool.vercel]
+# Vercel's Python runtime looks for app.py / index.py / server.py / main.py / wsgi.py /
+# asgi.py at the repo root or inside src/ or app/. This app's entrypoint is nested at
+# backend/app/main.py instead, so it's pointed at explicitly here.
+entrypoint = "backend.app.main:app"
+
+[tool.vercel.scripts]
+# Runs after Python dependencies are installed, before the app is deployed.
+# Builds the React frontend into backend/static, exactly like the Dockerfile's
+# first stage does for Render, so FastAPI's StaticFiles mount has something to serve.
+build = "cd frontend && npm ci && npm run build"
